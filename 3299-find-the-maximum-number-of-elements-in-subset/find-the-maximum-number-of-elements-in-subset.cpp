@@ -1,24 +1,23 @@
 class Solution {
 public:
     int maximumLength(vector<int>& nums) {
-        unordered_map<long long,long long> freq;
+        unordered_map<long long,long long> freq,visited;
         for(int ele : nums)
             freq[ele]++;
         int size=0;
         for(int ele:nums){
             int k=2,s=1;
-            if(freq[ele]>1 && ele!=1){
+            if(freq[ele]>1 && ele!=1 && !visited[ele]){
                 s=2;
                 while(freq[pow(ele,k)]){
                     if(freq[pow(ele,k)]==1){
-                        // cout<<pow(ele,k);
                         s+=1;
                         break;
                     }
-                    // cout<<ele<<"  "<<pow(ele,k)<<" "<<k<<endl;
                     s+=2;
                     k*=2;
                 }
+                visited[ele]=1;
             }
             if(!(s%2))
                 s--;
