@@ -14,7 +14,6 @@ public:
         for(int ele : nums)
             mp[ele]+=1;
         for(int ele : nums){
-            cout<<rev(ele)<<"\n";
             if(!mp[rev(ele)])
                 return ele;
         }
