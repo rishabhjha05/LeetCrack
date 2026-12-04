@@ -4,7 +4,6 @@ public:
         long long n=nums.size(),ans=LLONG_MAX,i=0,j=0;
         
         while(j<n){
-            
             while(j<n && nums[i]==nums[j])
                 j++;
             j--;
