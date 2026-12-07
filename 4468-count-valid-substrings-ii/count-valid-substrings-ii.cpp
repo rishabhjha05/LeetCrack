@@ -6,7 +6,7 @@ public:
             if(s[j]=='a')
                 a=j;
             else if(s[j]=='b' && a!=-1)
-                ab=max(a,ab);
+                ab=a;
             else if(s[j]=='c' && ab!=-1)    
                 abc=ab;
             ans+=(j-abc); 
